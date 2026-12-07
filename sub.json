@@ -162,7 +162,7 @@
 "port": 443,
 "users": [
 {
-"id": "89a1d4fe-cd27-49cc-ba05-3e780b749c0b",
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
 "encryption": "none",
 "flow": ""
 }
@@ -192,11 +192,45 @@
 "settings": {
 "vnext": [
 {
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
 "address": "e1efc1x.de21.nodegate.club",
 "port": 443,
 "users": [
 {
-"id": "89a1d4fe-cd27-49cc-ba05-3e780b749c0b",
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
 "encryption": "none",
 "flow": ""
 }
@@ -221,7 +255,7 @@
 }
 },
 {
-"tag": "proxy-3",
+"tag": "proxy-4",
 "protocol": "vless",
 "settings": {
 "vnext": [
@@ -230,7 +264,7 @@
 "port": 443,
 "users": [
 {
-"id": "89a1d4fe-cd27-49cc-ba05-3e780b749c0b",
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
 "encryption": "none",
 "flow": ""
 }
@@ -255,7 +289,7 @@
 }
 },
 {
-"tag": "proxy-4",
+"tag": "proxy-5",
 "protocol": "vless",
 "settings": {
 "vnext": [
@@ -264,7 +298,7 @@
 "port": 443,
 "users": [
 {
-"id": "89a1d4fe-cd27-49cc-ba05-3e780b749c0b",
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
 "encryption": "none",
 "flow": ""
 }
@@ -277,13 +311,13 @@
 "xhttpSettings": {
 "mode": "auto",
 "host": "",
-"path": "/7e356f0d8f94"
+"path": "/3fb3ab236a99"
 },
 "security": "reality",
 "realitySettings": {
 "serverName": "7c5fbcx.es4.nodegate.club",
-"publicKey": "VKuLr0aT7lK4SUkrxK04Chgjxbn-BdwpBShbG4Oi_zA",
-"shortId": "641faf7b68f1eca0",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
 "fingerprint": "firefox"
 }
 }
@@ -297,8 +331,7 @@
 },
 {
 "tag": "block",
-"protocol": "blackhole",
-"settings": {}
+"protocol": "blackhole"
 },
 {
 "tag": "dns-out",
@@ -316,7 +349,7 @@
 "proxy"
 ]
 },
-"remarks": "🔁 Авто - самый быстрый",
+"remarks": "🇩🇪 Германия",
 "meta": {
 "serverDescription": "Рекомендуем выбрать именно его"
 }
@@ -349,8 +382,7 @@
 ],
 "skipFallback": true
 },
-"https://1.1.1.1/dns-query",
-"https://1.0.0.1/dns-query"
+"https://1.1.1.1/dns-query"
 ],
 "queryStrategy": "UseIPv4"
 },
@@ -379,13 +411,6 @@
 "type": "field",
 "network": "tcp,udp",
 "outboundTag": "dns-out"
-},
-{
-"type": "field",
-"protocol": [
-"bittorrent"
-],
-"outboundTag": "direct"
 },
 {
 "type": "field",
@@ -427,10 +452,21 @@
 {
 "type": "field",
 "network": "tcp,udp",
-"outboundTag": "proxy"
+"balancerTag": "Super_Balancer"
 }
 ],
-"domainMatcher": "hybrid",
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
 "domainStrategy": "IPIfNonMatch"
 },
 "inbounds": [
@@ -445,11 +481,10 @@
 },
 "sniffing": {
 "enabled": true,
-"routeOnly": true,
+"routeOnly": false,
 "destOverride": [
 "http",
-"tls",
-"quic"
+"tls"
 ]
 }
 },
@@ -463,11 +498,10 @@
 },
 "sniffing": {
 "enabled": true,
-"routeOnly": true,
+"routeOnly": false,
 "destOverride": [
 "http",
-"tls",
-"quic"
+"tls"
 ]
 }
 }
@@ -483,7 +517,7 @@
 "port": 443,
 "users": [
 {
-"id": "89a1d4fe-cd27-49cc-ba05-3e780b749c0b",
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
 "encryption": "none",
 "flow": ""
 }
@@ -508,178 +542,7 @@
 }
 },
 {
-"tag": "direct",
-"protocol": "freedom",
-"settings": {
-"domainStrategy": "UseIP"
-}
-},
-{
-"tag": "block",
-"protocol": "blackhole",
-"settings": {}
-},
-{
-"tag": "dns-out",
-"protocol": "dns"
-}
-],
-"remarks": "🇫🇮 Финляндия"
-},
-{
-"dns": {
-"tag": "dns-internal",
-"servers": [
-{
-"address": "77.88.8.8",
-"domains": [
-"geosite:category-ru",
-"domain:ru",
-"domain:su",
-"domain:xn--p1ai",
-"domain:yandex.net",
-"domain:yandex.com",
-"domain:yastatic.net",
-"domain:vk.com",
-"domain:vk.me",
-"domain:userapi.com",
-"domain:vkuser.net",
-"domain:vkuseraudio.net",
-"domain:vkuservideo.net",
-"domain:mycdn.me",
-"domain:avito.st",
-"domain:ozonusercontent.com",
-"domain:ozonru.me",
-"domain:wbstatic.net"
-],
-"skipFallback": true
-},
-"https://1.1.1.1/dns-query",
-"https://1.0.0.1/dns-query"
-],
-"queryStrategy": "UseIPv4"
-},
-"routing": {
-"rules": [
-{
-"ip": [
-"77.88.8.8"
-],
-"type": "field",
-"inboundTag": [
-"dns-internal"
-],
-"outboundTag": "direct"
-},
-{
-"ip": [
-"geoip:private",
-"100.64.0.0/10"
-],
-"type": "field",
-"outboundTag": "direct"
-},
-{
-"port": "53",
-"type": "field",
-"network": "tcp,udp",
-"outboundTag": "dns-out"
-},
-{
-"type": "field",
-"protocol": [
-"bittorrent"
-],
-"outboundTag": "direct"
-},
-{
-"type": "field",
-"domain": [
-"geosite:category-ru",
-"domain:ru",
-"domain:su",
-"domain:xn--p1ai",
-"domain:yandex.net",
-"domain:yandex.com",
-"domain:yastatic.net",
-"domain:vk.com",
-"domain:vk.me",
-"domain:userapi.com",
-"domain:vkuser.net",
-"domain:vkuseraudio.net",
-"domain:vkuservideo.net",
-"domain:mycdn.me",
-"domain:avito.st",
-"domain:ozonusercontent.com",
-"domain:ozonru.me",
-"domain:wbstatic.net"
-],
-"outboundTag": "direct"
-},
-{
-"ip": [
-"geoip:ru"
-],
-"type": "field",
-"outboundTag": "direct"
-},
-{
-"port": "443",
-"type": "field",
-"network": "udp",
-"outboundTag": "block"
-},
-{
-"type": "field",
-"network": "tcp,udp",
-"outboundTag": "proxy"
-}
-],
-"domainMatcher": "hybrid",
-"domainStrategy": "IPIfNonMatch"
-},
-"inbounds": [
-{
-"tag": "socks",
-"port": 10808,
-"listen": "127.0.0.1",
-"protocol": "socks",
-"settings": {
-"udp": true,
-"auth": "noauth"
-},
-"sniffing": {
-"enabled": true,
-"routeOnly": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-]
-}
-},
-{
-"tag": "http",
-"port": 10809,
-"listen": "127.0.0.1",
-"protocol": "http",
-"settings": {
-"allowTransparent": false
-},
-"sniffing": {
-"enabled": true,
-"routeOnly": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-]
-}
-}
-],
-"outbounds": [
-{
-"tag": "proxy",
+"tag": "proxy-2",
 "protocol": "vless",
 "settings": {
 "vnext": [
@@ -688,7 +551,7 @@
 "port": 443,
 "users": [
 {
-"id": "89a1d4fe-cd27-49cc-ba05-3e780b749c0b",
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
 "encryption": "none",
 "flow": ""
 }
@@ -713,383 +576,7 @@
 }
 },
 {
-"tag": "direct",
-"protocol": "freedom",
-"settings": {
-"domainStrategy": "UseIP"
-}
-},
-{
-"tag": "block",
-"protocol": "blackhole",
-"settings": {}
-},
-{
-"tag": "dns-out",
-"protocol": "dns"
-}
-],
-"remarks": "🇳🇱 Нидерланды"
-},
-{
-"dns": {
-"tag": "dns-internal",
-"servers": [
-{
-"address": "77.88.8.8",
-"domains": [
-"geosite:category-ru",
-"domain:ru",
-"domain:su",
-"domain:xn--p1ai",
-"domain:yandex.net",
-"domain:yandex.com",
-"domain:yastatic.net",
-"domain:vk.com",
-"domain:vk.me",
-"domain:userapi.com",
-"domain:vkuser.net",
-"domain:vkuseraudio.net",
-"domain:vkuservideo.net",
-"domain:mycdn.me",
-"domain:avito.st",
-"domain:ozonusercontent.com",
-"domain:ozonru.me",
-"domain:wbstatic.net"
-],
-"skipFallback": true
-},
-"https://1.1.1.1/dns-query",
-"https://1.0.0.1/dns-query"
-],
-"queryStrategy": "UseIPv4"
-},
-"routing": {
-"rules": [
-{
-"ip": [
-"77.88.8.8"
-],
-"type": "field",
-"inboundTag": [
-"dns-internal"
-],
-"outboundTag": "direct"
-},
-{
-"ip": [
-"geoip:private",
-"100.64.0.0/10"
-],
-"type": "field",
-"outboundTag": "direct"
-},
-{
-"port": "53",
-"type": "field",
-"network": "tcp,udp",
-"outboundTag": "dns-out"
-},
-{
-"type": "field",
-"protocol": [
-"bittorrent"
-],
-"outboundTag": "direct"
-},
-{
-"type": "field",
-"domain": [
-"geosite:category-ru",
-"domain:ru",
-"domain:su",
-"domain:xn--p1ai",
-"domain:yandex.net",
-"domain:yandex.com",
-"domain:yastatic.net",
-"domain:vk.com",
-"domain:vk.me",
-"domain:userapi.com",
-"domain:vkuser.net",
-"domain:vkuseraudio.net",
-"domain:vkuservideo.net",
-"domain:mycdn.me",
-"domain:avito.st",
-"domain:ozonusercontent.com",
-"domain:ozonru.me",
-"domain:wbstatic.net"
-],
-"outboundTag": "direct"
-},
-{
-"ip": [
-"geoip:ru"
-],
-"type": "field",
-"outboundTag": "direct"
-},
-{
-"port": "443",
-"type": "field",
-"network": "udp",
-"outboundTag": "block"
-},
-{
-"type": "field",
-"network": "tcp,udp",
-"outboundTag": "proxy"
-}
-],
-"domainMatcher": "hybrid",
-"domainStrategy": "IPIfNonMatch"
-},
-"inbounds": [
-{
-"tag": "socks",
-"port": 10808,
-"listen": "127.0.0.1",
-"protocol": "socks",
-"settings": {
-"udp": true,
-"auth": "noauth"
-},
-"sniffing": {
-"enabled": true,
-"routeOnly": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-]
-}
-},
-{
-"tag": "http",
-"port": 10809,
-"listen": "127.0.0.1",
-"protocol": "http",
-"settings": {
-"allowTransparent": false
-},
-"sniffing": {
-"enabled": true,
-"routeOnly": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-]
-}
-}
-],
-"outbounds": [
-{
-"tag": "proxy",
-"protocol": "vless",
-"settings": {
-"vnext": [
-{
-"address": "0a5f20x.msk4.nodegate.club",
-"port": 443,
-"users": [
-{
-"id": "89a1d4fe-cd27-49cc-ba05-3e780b749c0b",
-"encryption": "none",
-"flow": ""
-}
-]
-}
-]
-},
-"streamSettings": {
-"network": "xhttp",
-"xhttpSettings": {
-"mode": "auto",
-"host": "",
-"path": "/3698885b94c0"
-},
-"security": "reality",
-"realitySettings": {
-"serverName": "0a5f20x.msk4.nodegate.club",
-"publicKey": "_JD_JgIRhDRAitgLwKs0z8GED7yw-wlRoO62cXgdhHk",
-"shortId": "57612c3fcdfe82ae",
-"fingerprint": "firefox"
-}
-}
-},
-{
-"tag": "direct",
-"protocol": "freedom",
-"settings": {
-"domainStrategy": "UseIP"
-}
-},
-{
-"tag": "block",
-"protocol": "blackhole",
-"settings": {}
-},
-{
-"tag": "dns-out",
-"protocol": "dns"
-}
-],
-"remarks": "🇷🇺 YouTube без рекламы"
-},
-{
-"dns": {
-"tag": "dns-internal",
-"servers": [
-{
-"address": "77.88.8.8",
-"domains": [
-"geosite:category-ru",
-"domain:ru",
-"domain:su",
-"domain:xn--p1ai",
-"domain:yandex.net",
-"domain:yandex.com",
-"domain:yastatic.net",
-"domain:vk.com",
-"domain:vk.me",
-"domain:userapi.com",
-"domain:vkuser.net",
-"domain:vkuseraudio.net",
-"domain:vkuservideo.net",
-"domain:mycdn.me",
-"domain:avito.st",
-"domain:ozonusercontent.com",
-"domain:ozonru.me",
-"domain:wbstatic.net"
-],
-"skipFallback": true
-},
-"https://1.1.1.1/dns-query",
-"https://1.0.0.1/dns-query"
-],
-"queryStrategy": "UseIPv4"
-},
-"routing": {
-"rules": [
-{
-"ip": [
-"77.88.8.8"
-],
-"type": "field",
-"inboundTag": [
-"dns-internal"
-],
-"outboundTag": "direct"
-},
-{
-"ip": [
-"geoip:private",
-"100.64.0.0/10"
-],
-"type": "field",
-"outboundTag": "direct"
-},
-{
-"port": "53",
-"type": "field",
-"network": "tcp,udp",
-"outboundTag": "dns-out"
-},
-{
-"type": "field",
-"protocol": [
-"bittorrent"
-],
-"outboundTag": "direct"
-},
-{
-"type": "field",
-"domain": [
-"geosite:category-ru",
-"domain:ru",
-"domain:su",
-"domain:xn--p1ai",
-"domain:yandex.net",
-"domain:yandex.com",
-"domain:yastatic.net",
-"domain:vk.com",
-"domain:vk.me",
-"domain:userapi.com",
-"domain:vkuser.net",
-"domain:vkuseraudio.net",
-"domain:vkuservideo.net",
-"domain:mycdn.me",
-"domain:avito.st",
-"domain:ozonusercontent.com",
-"domain:ozonru.me",
-"domain:wbstatic.net"
-],
-"outboundTag": "direct"
-},
-{
-"ip": [
-"geoip:ru"
-],
-"type": "field",
-"outboundTag": "direct"
-},
-{
-"port": "443",
-"type": "field",
-"network": "udp",
-"outboundTag": "block"
-},
-{
-"type": "field",
-"network": "tcp,udp",
-"outboundTag": "proxy"
-}
-],
-"domainMatcher": "hybrid",
-"domainStrategy": "IPIfNonMatch"
-},
-"inbounds": [
-{
-"tag": "socks",
-"port": 10808,
-"listen": "127.0.0.1",
-"protocol": "socks",
-"settings": {
-"udp": true,
-"auth": "noauth"
-},
-"sniffing": {
-"enabled": true,
-"routeOnly": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-]
-}
-},
-{
-"tag": "http",
-"port": 10809,
-"listen": "127.0.0.1",
-"protocol": "http",
-"settings": {
-"allowTransparent": false
-},
-"sniffing": {
-"enabled": true,
-"routeOnly": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-]
-}
-}
-],
-"outbounds": [
-{
-"tag": "proxy",
+"tag": "proxy-3",
 "protocol": "vless",
 "settings": {
 "vnext": [
@@ -1098,7 +585,7 @@
 "port": 443,
 "users": [
 {
-"id": "89a1d4fe-cd27-49cc-ba05-3e780b749c0b",
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
 "encryption": "none",
 "flow": ""
 }
@@ -1123,178 +610,7 @@
 }
 },
 {
-"tag": "direct",
-"protocol": "freedom",
-"settings": {
-"domainStrategy": "UseIP"
-}
-},
-{
-"tag": "block",
-"protocol": "blackhole",
-"settings": {}
-},
-{
-"tag": "dns-out",
-"protocol": "dns"
-}
-],
-"remarks": "🇩🇪 Германия"
-},
-{
-"dns": {
-"tag": "dns-internal",
-"servers": [
-{
-"address": "77.88.8.8",
-"domains": [
-"geosite:category-ru",
-"domain:ru",
-"domain:su",
-"domain:xn--p1ai",
-"domain:yandex.net",
-"domain:yandex.com",
-"domain:yastatic.net",
-"domain:vk.com",
-"domain:vk.me",
-"domain:userapi.com",
-"domain:vkuser.net",
-"domain:vkuseraudio.net",
-"domain:vkuservideo.net",
-"domain:mycdn.me",
-"domain:avito.st",
-"domain:ozonusercontent.com",
-"domain:ozonru.me",
-"domain:wbstatic.net"
-],
-"skipFallback": true
-},
-"https://1.1.1.1/dns-query",
-"https://1.0.0.1/dns-query"
-],
-"queryStrategy": "UseIPv4"
-},
-"routing": {
-"rules": [
-{
-"ip": [
-"77.88.8.8"
-],
-"type": "field",
-"inboundTag": [
-"dns-internal"
-],
-"outboundTag": "direct"
-},
-{
-"ip": [
-"geoip:private",
-"100.64.0.0/10"
-],
-"type": "field",
-"outboundTag": "direct"
-},
-{
-"port": "53",
-"type": "field",
-"network": "tcp,udp",
-"outboundTag": "dns-out"
-},
-{
-"type": "field",
-"protocol": [
-"bittorrent"
-],
-"outboundTag": "direct"
-},
-{
-"type": "field",
-"domain": [
-"geosite:category-ru",
-"domain:ru",
-"domain:su",
-"domain:xn--p1ai",
-"domain:yandex.net",
-"domain:yandex.com",
-"domain:yastatic.net",
-"domain:vk.com",
-"domain:vk.me",
-"domain:userapi.com",
-"domain:vkuser.net",
-"domain:vkuseraudio.net",
-"domain:vkuservideo.net",
-"domain:mycdn.me",
-"domain:avito.st",
-"domain:ozonusercontent.com",
-"domain:ozonru.me",
-"domain:wbstatic.net"
-],
-"outboundTag": "direct"
-},
-{
-"ip": [
-"geoip:ru"
-],
-"type": "field",
-"outboundTag": "direct"
-},
-{
-"port": "443",
-"type": "field",
-"network": "udp",
-"outboundTag": "block"
-},
-{
-"type": "field",
-"network": "tcp,udp",
-"outboundTag": "proxy"
-}
-],
-"domainMatcher": "hybrid",
-"domainStrategy": "IPIfNonMatch"
-},
-"inbounds": [
-{
-"tag": "socks",
-"port": 10808,
-"listen": "127.0.0.1",
-"protocol": "socks",
-"settings": {
-"udp": true,
-"auth": "noauth"
-},
-"sniffing": {
-"enabled": true,
-"routeOnly": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-]
-}
-},
-{
-"tag": "http",
-"port": 10809,
-"listen": "127.0.0.1",
-"protocol": "http",
-"settings": {
-"allowTransparent": false
-},
-"sniffing": {
-"enabled": true,
-"routeOnly": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-]
-}
-}
-],
-"outbounds": [
-{
-"tag": "proxy",
+"tag": "proxy-4",
 "protocol": "vless",
 "settings": {
 "vnext": [
@@ -1303,7 +619,7 @@
 "port": 443,
 "users": [
 {
-"id": "89a1d4fe-cd27-49cc-ba05-3e780b749c0b",
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
 "encryption": "none",
 "flow": ""
 }
@@ -1328,23 +644,70 @@
 }
 },
 {
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
+}
+}
+},
+{
 "tag": "direct",
 "protocol": "freedom",
 "settings": {
-"domainStrategy": "UseIP"
+"domainStrategy": "UseIPv4"
 }
 },
 {
 "tag": "block",
-"protocol": "blackhole",
-"settings": {}
+"protocol": "blackhole"
 },
 {
 "tag": "dns-out",
 "protocol": "dns"
 }
 ],
-"remarks": "🇵🇱 Польша"
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇳🇱 Нидерланды",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
 },
 {
 "dns": {
@@ -1374,8 +737,7 @@
 ],
 "skipFallback": true
 },
-"https://1.1.1.1/dns-query",
-"https://1.0.0.1/dns-query"
+"https://1.1.1.1/dns-query"
 ],
 "queryStrategy": "UseIPv4"
 },
@@ -1404,13 +766,6 @@
 "type": "field",
 "network": "tcp,udp",
 "outboundTag": "dns-out"
-},
-{
-"type": "field",
-"protocol": [
-"bittorrent"
-],
-"outboundTag": "direct"
 },
 {
 "type": "field",
@@ -1452,10 +807,21 @@
 {
 "type": "field",
 "network": "tcp,udp",
-"outboundTag": "proxy"
+"balancerTag": "Super_Balancer"
 }
 ],
-"domainMatcher": "hybrid",
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
 "domainStrategy": "IPIfNonMatch"
 },
 "inbounds": [
@@ -1470,11 +836,10 @@
 },
 "sniffing": {
 "enabled": true,
-"routeOnly": true,
+"routeOnly": false,
 "destOverride": [
 "http",
-"tls",
-"quic"
+"tls"
 ]
 }
 },
@@ -1488,11 +853,10 @@
 },
 "sniffing": {
 "enabled": true,
-"routeOnly": true,
+"routeOnly": false,
 "destOverride": [
 "http",
-"tls",
-"quic"
+"tls"
 ]
 }
 }
@@ -1504,11 +868,11 @@
 "settings": {
 "vnext": [
 {
-"address": "7c5fbcx.es4.nodegate.club",
+"address": "5249cex.fi22.nodegate.club",
 "port": 443,
 "users": [
 {
-"id": "89a1d4fe-cd27-49cc-ba05-3e780b749c0b",
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
 "encryption": "none",
 "flow": ""
 }
@@ -1521,13 +885,149 @@
 "xhttpSettings": {
 "mode": "auto",
 "host": "",
-"path": "/7e356f0d8f94"
+"path": "/073926038ab7"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-2",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "e1efc1x.de21.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
 },
 "security": "reality",
 "realitySettings": {
 "serverName": "7c5fbcx.es4.nodegate.club",
-"publicKey": "VKuLr0aT7lK4SUkrxK04Chgjxbn-BdwpBShbG4Oi_zA",
-"shortId": "641faf7b68f1eca0",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
 "fingerprint": "firefox"
 }
 }
@@ -1536,23 +1036,2166 @@
 "tag": "direct",
 "protocol": "freedom",
 "settings": {
-"domainStrategy": "UseIP"
+"domainStrategy": "UseIPv4"
 }
 },
 {
 "tag": "block",
-"protocol": "blackhole",
-"settings": {}
+"protocol": "blackhole"
 },
 {
 "tag": "dns-out",
 "protocol": "dns"
 }
 ],
-"remarks": "🇪🇸 Испания"
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇫🇮 Финляндия",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
 },
 {
-"remarks": "🇪🇺 Белый список",
+"dns": {
+"tag": "dns-internal",
+"servers": [
+{
+"address": "77.88.8.8",
+"domains": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"skipFallback": true
+},
+"https://1.1.1.1/dns-query"
+],
+"queryStrategy": "UseIPv4"
+},
+"routing": {
+"rules": [
+{
+"ip": [
+"77.88.8.8"
+],
+"type": "field",
+"inboundTag": [
+"dns-internal"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:private",
+"100.64.0.0/10"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "53",
+"type": "field",
+"network": "tcp,udp",
+"outboundTag": "dns-out"
+},
+{
+"type": "field",
+"domain": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:ru"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "443",
+"type": "field",
+"network": "udp",
+"outboundTag": "block"
+},
+{
+"type": "field",
+"network": "tcp,udp",
+"balancerTag": "Super_Balancer"
+}
+],
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
+"domainStrategy": "IPIfNonMatch"
+},
+"inbounds": [
+{
+"tag": "socks",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "socks",
+"settings": {
+"udp": true,
+"auth": "noauth"
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+},
+{
+"tag": "http",
+"port": 10809,
+"listen": "127.0.0.1",
+"protocol": "http",
+"settings": {
+"allowTransparent": false
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "5249cex.fi22.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/073926038ab7"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-2",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "e1efc1x.de21.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"domainStrategy": "UseIPv4"
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole"
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+}
+],
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇸🇪 Швеция",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
+},
+{
+"dns": {
+"tag": "dns-internal",
+"servers": [
+{
+"address": "77.88.8.8",
+"domains": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"skipFallback": true
+},
+"https://1.1.1.1/dns-query"
+],
+"queryStrategy": "UseIPv4"
+},
+"routing": {
+"rules": [
+{
+"ip": [
+"77.88.8.8"
+],
+"type": "field",
+"inboundTag": [
+"dns-internal"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:private",
+"100.64.0.0/10"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "53",
+"type": "field",
+"network": "tcp,udp",
+"outboundTag": "dns-out"
+},
+{
+"type": "field",
+"domain": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:ru"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "443",
+"type": "field",
+"network": "udp",
+"outboundTag": "block"
+},
+{
+"type": "field",
+"network": "tcp,udp",
+"balancerTag": "Super_Balancer"
+}
+],
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
+"domainStrategy": "IPIfNonMatch"
+},
+"inbounds": [
+{
+"tag": "socks",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "socks",
+"settings": {
+"udp": true,
+"auth": "noauth"
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+},
+{
+"tag": "http",
+"port": 10809,
+"listen": "127.0.0.1",
+"protocol": "http",
+"settings": {
+"allowTransparent": false
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "5249cex.fi22.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/073926038ab7"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-2",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "e1efc1x.de21.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"domainStrategy": "UseIPv4"
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole"
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+}
+],
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇨🇭 Швейцария",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
+},
+{
+"dns": {
+"tag": "dns-internal",
+"servers": [
+{
+"address": "77.88.8.8",
+"domains": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"skipFallback": true
+},
+"https://1.1.1.1/dns-query"
+],
+"queryStrategy": "UseIPv4"
+},
+"routing": {
+"rules": [
+{
+"ip": [
+"77.88.8.8"
+],
+"type": "field",
+"inboundTag": [
+"dns-internal"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:private",
+"100.64.0.0/10"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "53",
+"type": "field",
+"network": "tcp,udp",
+"outboundTag": "dns-out"
+},
+{
+"type": "field",
+"domain": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:ru"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "443",
+"type": "field",
+"network": "udp",
+"outboundTag": "block"
+},
+{
+"type": "field",
+"network": "tcp,udp",
+"balancerTag": "Super_Balancer"
+}
+],
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
+"domainStrategy": "IPIfNonMatch"
+},
+"inbounds": [
+{
+"tag": "socks",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "socks",
+"settings": {
+"udp": true,
+"auth": "noauth"
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+},
+{
+"tag": "http",
+"port": 10809,
+"listen": "127.0.0.1",
+"protocol": "http",
+"settings": {
+"allowTransparent": false
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "5249cex.fi22.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/073926038ab7"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-2",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "e1efc1x.de21.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"domainStrategy": "UseIPv4"
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole"
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+}
+],
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇬🇧 Великобритания",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
+},
+{
+"dns": {
+"tag": "dns-internal",
+"servers": [
+{
+"address": "77.88.8.8",
+"domains": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"skipFallback": true
+},
+"https://1.1.1.1/dns-query"
+],
+"queryStrategy": "UseIPv4"
+},
+"routing": {
+"rules": [
+{
+"ip": [
+"77.88.8.8"
+],
+"type": "field",
+"inboundTag": [
+"dns-internal"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:private",
+"100.64.0.0/10"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "53",
+"type": "field",
+"network": "tcp,udp",
+"outboundTag": "dns-out"
+},
+{
+"type": "field",
+"domain": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:ru"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "443",
+"type": "field",
+"network": "udp",
+"outboundTag": "block"
+},
+{
+"type": "field",
+"network": "tcp,udp",
+"balancerTag": "Super_Balancer"
+}
+],
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
+"domainStrategy": "IPIfNonMatch"
+},
+"inbounds": [
+{
+"tag": "socks",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "socks",
+"settings": {
+"udp": true,
+"auth": "noauth"
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+},
+{
+"tag": "http",
+"port": 10809,
+"listen": "127.0.0.1",
+"protocol": "http",
+"settings": {
+"allowTransparent": false
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "5249cex.fi22.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/073926038ab7"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-2",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "e1efc1x.de21.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"domainStrategy": "UseIPv4"
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole"
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+}
+],
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇵🇱 Польша",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
+},
+{
+"dns": {
+"tag": "dns-internal",
+"servers": [
+{
+"address": "77.88.8.8",
+"domains": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"skipFallback": true
+},
+"https://1.1.1.1/dns-query"
+],
+"queryStrategy": "UseIPv4"
+},
+"routing": {
+"rules": [
+{
+"ip": [
+"77.88.8.8"
+],
+"type": "field",
+"inboundTag": [
+"dns-internal"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:private",
+"100.64.0.0/10"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "53",
+"type": "field",
+"network": "tcp,udp",
+"outboundTag": "dns-out"
+},
+{
+"type": "field",
+"domain": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:ru"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "443",
+"type": "field",
+"network": "udp",
+"outboundTag": "block"
+},
+{
+"type": "field",
+"network": "tcp,udp",
+"balancerTag": "Super_Balancer"
+}
+],
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
+"domainStrategy": "IPIfNonMatch"
+},
+"inbounds": [
+{
+"tag": "socks",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "socks",
+"settings": {
+"udp": true,
+"auth": "noauth"
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+},
+{
+"tag": "http",
+"port": 10809,
+"listen": "127.0.0.1",
+"protocol": "http",
+"settings": {
+"allowTransparent": false
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "5249cex.fi22.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/073926038ab7"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-2",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "e1efc1x.de21.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"domainStrategy": "UseIPv4"
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole"
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+}
+],
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇪🇸 Испания",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
+},
+{
+"dns": {
+"tag": "dns-internal",
+"servers": [
+{
+"address": "77.88.8.8",
+"domains": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"skipFallback": true
+},
+"https://1.1.1.1/dns-query"
+],
+"queryStrategy": "UseIPv4"
+},
+"routing": {
+"rules": [
+{
+"ip": [
+"77.88.8.8"
+],
+"type": "field",
+"inboundTag": [
+"dns-internal"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:private",
+"100.64.0.0/10"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "53",
+"type": "field",
+"network": "tcp,udp",
+"outboundTag": "dns-out"
+},
+{
+"type": "field",
+"domain": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:ru"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "443",
+"type": "field",
+"network": "udp",
+"outboundTag": "block"
+},
+{
+"type": "field",
+"network": "tcp,udp",
+"balancerTag": "Super_Balancer"
+}
+],
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
+"domainStrategy": "IPIfNonMatch"
+},
+"inbounds": [
+{
+"tag": "socks",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "socks",
+"settings": {
+"udp": true,
+"auth": "noauth"
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+},
+{
+"tag": "http",
+"port": 10809,
+"listen": "127.0.0.1",
+"protocol": "http",
+"settings": {
+"allowTransparent": false
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "5249cex.fi22.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/073926038ab7"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-2",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "e1efc1x.de21.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"domainStrategy": "UseIPv4"
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole"
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+}
+],
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇺🇸 США",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
+},
+{
+"remarks": "Самый стабильный LTE/WiFi",
 "log": {
 "loglevel": "warning"
 },
@@ -2193,52 +3836,154 @@
 ]
 },
 {
-"remarks": "🇸🇪 Швеция #2",
-"log": {
-"loglevel": "error"
+"dns": {
+"tag": "dns-internal",
+"servers": [
+{
+"address": "77.88.8.8",
+"domains": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"skipFallback": true
+},
+"https://1.1.1.1/dns-query"
+],
+"queryStrategy": "UseIPv4"
+},
+"routing": {
+"rules": [
+{
+"ip": [
+"77.88.8.8"
+],
+"type": "field",
+"inboundTag": [
+"dns-internal"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:private",
+"100.64.0.0/10"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "53",
+"type": "field",
+"network": "tcp,udp",
+"outboundTag": "dns-out"
+},
+{
+"type": "field",
+"domain": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:ru"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "443",
+"type": "field",
+"network": "udp",
+"outboundTag": "block"
+},
+{
+"type": "field",
+"network": "tcp,udp",
+"balancerTag": "Super_Balancer"
+}
+],
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
+"domainStrategy": "IPIfNonMatch"
 },
 "inbounds": [
 {
-"tag": "in-vo8m2s",
+"tag": "socks",
 "port": 10808,
 "listen": "127.0.0.1",
-"protocol": "mixed",
+"protocol": "socks",
 "settings": {
-"auth": "noauth",
-"udp": true
+"udp": true,
+"auth": "noauth"
 },
 "sniffing": {
 "enabled": true,
+"routeOnly": false,
 "destOverride": [
 "http",
-"tls",
-"quic"
-],
-"routeOnly": true
+"tls"
+]
 }
 },
 {
-"tag": "tun-in",
-"protocol": "tun",
+"tag": "http",
+"port": 10809,
+"listen": "127.0.0.1",
+"protocol": "http",
 "settings": {
-"name": "wwan99",
-"mtu": 8500,
-"gateway": [
-"198.18.0.1/16"
-],
-"dns": [
-"1.1.1.1",
-"8.8.8.8"
-]
+"allowTransparent": false
 },
 "sniffing": {
 "enabled": true,
+"routeOnly": false,
 "destOverride": [
 "http",
-"tls",
-"quic"
-],
-"routeOnly": true
+"tls"
+]
 }
 }
 ],
@@ -2249,1283 +3994,167 @@
 "settings": {
 "vnext": [
 {
-"address": "api.14887277.xyz",
+"address": "5249cex.fi22.nodegate.club",
 "port": 443,
 "users": [
 {
-"id": "00000000-0000-0001-0000-000000000000",
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
 "encryption": "none",
-"level": 8
+"flow": ""
 }
 ]
 }
 ]
 },
 "streamSettings": {
-"network": "ws",
-"security": "tls",
-"tlsSettings": {
-"serverName": "trx.tools"
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/073926038ab7"
 },
-"wsSettings": {
-"path": "/session",
-"headers": {
-"Host": "api.14887277.xyz"
-}
-}
-}
-},
-{
-"tag": "direct",
-"protocol": "freedom",
-"settings": {
-"ipsBlocked": []
-},
-"streamSettings": {
-"sockopt": {
-"domainStrategy": "ForceIP"
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
 }
 }
 },
 {
-"tag": "block",
-"protocol": "blackhole",
-"settings": {}
-},
-{
-"tag": "dns-out",
-"protocol": "dns"
-},
-{
-"tag": "incy-private-dns-block",
-"protocol": "blackhole"
-}
-],
-"routing": {
-"domainStrategy": "AsIs",
-"rules": [
-{
-"type": "field",
-"inboundTag": [
-"in-vo8m2s",
-"tun-in"
-],
-"network": "tcp,udp",
-"port": "853",
-"outboundTag": "incy-private-dns-block"
-},
-{
-"inboundTag": [
-"domestic_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"wg_bootstrap_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"dns"
-],
-"outboundTag": "proxy",
-"type": "field"
-},
-{
-"port": "53",
-"outboundTag": "dns-out",
-"type": "field"
-}
-]
-},
-"dns": {
-"queryStrategy": "UseIP",
-"tag": "dns",
-"servers": [
-"1.1.1.1",
-"8.8.8.8"
-]
-},
-"policy": {
-"levels": {
-"8": {
-"connIdle": 300,
-"downlinkOnly": 4,
-"handshake": 3,
-"uplinkOnly": 2,
-"bufferSize": 3,
-"statsUserDownlink": false,
-"statsUserUplink": false,
-"statsUserOnline": false
-}
-},
-"system": {
-"statsInboundDownlink": true,
-"statsInboundUplink": true,
-"statsOutboundDownlink": true,
-"statsOutboundUplink": true
-}
-},
-"stats": {}
-},
-{
-"remarks": "🇫🇷 Франция #3",
-"log": {
-"loglevel": "error"
-},
-"inbounds": [
-{
-"tag": "in-7is2tx",
-"port": 10808,
-"listen": "127.0.0.1",
-"protocol": "mixed",
-"settings": {
-"auth": "noauth",
-"udp": true
-},
-"sniffing": {
-"enabled": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-],
-"routeOnly": true
-}
-},
-{
-"tag": "tun-in",
-"protocol": "tun",
-"settings": {
-"name": "wwan99",
-"mtu": 8500,
-"gateway": [
-"198.18.0.1/16"
-],
-"dns": [
-"1.1.1.1",
-"8.8.8.8"
-]
-},
-"sniffing": {
-"enabled": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-],
-"routeOnly": true
-}
-}
-],
-"outbounds": [
-{
-"tag": "proxy",
+"tag": "proxy-2",
 "protocol": "vless",
 "settings": {
 "vnext": [
 {
-"address": "95.129.236.149",
+"address": "b3a336x.nl4.hopnode.icu",
 "port": 443,
 "users": [
 {
-"id": "6bdb99f8-ff57-48de-bc83-f81339e95337",
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
 "encryption": "none",
-"level": 8
+"flow": ""
 }
 ]
 }
 ]
 },
 "streamSettings": {
-"network": "ws",
-"security": "tls",
-"tlsSettings": {
-"serverName": "d.nehtar.ru"
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
 },
-"wsSettings": {
-"path": "/gateway/v1/ws/ed538a1fa54bd54fb14352a847675357"
-}
-}
-},
-{
-"tag": "direct",
-"protocol": "freedom",
-"settings": {
-"ipsBlocked": []
-},
-"streamSettings": {
-"sockopt": {
-"domainStrategy": "ForceIP"
-}
-}
-},
-{
-"tag": "block",
-"protocol": "blackhole",
-"settings": {}
-},
-{
-"tag": "dns-out",
-"protocol": "dns"
-},
-{
-"tag": "incy-private-dns-block",
-"protocol": "blackhole"
-}
-],
-"routing": {
-"domainStrategy": "AsIs",
-"rules": [
-{
-"type": "field",
-"inboundTag": [
-"in-7is2tx",
-"tun-in"
-],
-"network": "tcp,udp",
-"port": "853",
-"outboundTag": "incy-private-dns-block"
-},
-{
-"inboundTag": [
-"domestic_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"wg_bootstrap_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"dns"
-],
-"outboundTag": "proxy",
-"type": "field"
-},
-{
-"port": "53",
-"outboundTag": "dns-out",
-"type": "field"
-}
-]
-},
-"dns": {
-"queryStrategy": "UseIP",
-"tag": "dns",
-"servers": [
-"1.1.1.1",
-"8.8.8.8"
-]
-},
-"policy": {
-"levels": {
-"8": {
-"connIdle": 300,
-"downlinkOnly": 4,
-"handshake": 3,
-"uplinkOnly": 2,
-"bufferSize": 3,
-"statsUserDownlink": false,
-"statsUserUplink": false,
-"statsUserOnline": false
-}
-},
-"system": {
-"statsInboundDownlink": true,
-"statsInboundUplink": true,
-"statsOutboundDownlink": true,
-"statsOutboundUplink": true
-}
-},
-"stats": {}
-},
-{
-"remarks": "🇨🇭 Швейцария #4",
-"log": {
-"loglevel": "error"
-},
-"inbounds": [
-{
-"tag": "in-ubwdy1",
-"port": 10808,
-"listen": "127.0.0.1",
-"protocol": "mixed",
-"settings": {
-"auth": "noauth",
-"udp": true
-},
-"sniffing": {
-"enabled": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-],
-"routeOnly": true
-}
-},
-{
-"tag": "tun-in",
-"protocol": "tun",
-"settings": {
-"name": "wwan99",
-"mtu": 8500,
-"gateway": [
-"198.18.0.1/16"
-],
-"dns": [
-"1.1.1.1",
-"8.8.8.8"
-]
-},
-"sniffing": {
-"enabled": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-],
-"routeOnly": true
-}
-}
-],
-"outbounds": [
-{
-"tag": "proxy",
-"protocol": "vless",
-"settings": {
-"vnext": [
-{
-"address": "185.86.147.204",
-"port": 14443,
-"users": [
-{
-"id": "066a520a-461e-4d5e-a1e9-d6cc43f36370",
-"encryption": "none",
-"level": 8
-}
-]
-}
-]
-},
-"streamSettings": {
-"network": "ws",
-"security": "tls",
-"tlsSettings": {
-"serverName": "ras.rtkdvbr.cc"
-},
-"wsSettings": {
-"path": "/euapws"
-}
-}
-},
-{
-"tag": "direct",
-"protocol": "freedom",
-"settings": {
-"ipsBlocked": []
-},
-"streamSettings": {
-"sockopt": {
-"domainStrategy": "ForceIP"
-}
-}
-},
-{
-"tag": "block",
-"protocol": "blackhole",
-"settings": {}
-},
-{
-"tag": "dns-out",
-"protocol": "dns"
-},
-{
-"tag": "incy-private-dns-block",
-"protocol": "blackhole"
-}
-],
-"routing": {
-"domainStrategy": "AsIs",
-"rules": [
-{
-"type": "field",
-"inboundTag": [
-"in-ubwdy1",
-"tun-in"
-],
-"network": "tcp,udp",
-"port": "853",
-"outboundTag": "incy-private-dns-block"
-},
-{
-"inboundTag": [
-"domestic_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"wg_bootstrap_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"dns"
-],
-"outboundTag": "proxy",
-"type": "field"
-},
-{
-"port": "53",
-"outboundTag": "dns-out",
-"type": "field"
-}
-]
-},
-"dns": {
-"queryStrategy": "UseIP",
-"tag": "dns",
-"servers": [
-"1.1.1.1",
-"8.8.8.8"
-]
-},
-"policy": {
-"levels": {
-"8": {
-"connIdle": 300,
-"downlinkOnly": 4,
-"handshake": 3,
-"uplinkOnly": 2,
-"bufferSize": 3,
-"statsUserDownlink": false,
-"statsUserUplink": false,
-"statsUserOnline": false
-}
-},
-"system": {
-"statsInboundDownlink": true,
-"statsInboundUplink": true,
-"statsOutboundDownlink": true,
-"statsOutboundUplink": true
-}
-},
-"stats": {}
-},
-{
-"remarks": "🇬🇧 Великобритания #5",
-"log": {
-"loglevel": "error"
-},
-"inbounds": [
-{
-"tag": "in-c8d9cw",
-"port": 10808,
-"listen": "127.0.0.1",
-"protocol": "mixed",
-"settings": {
-"auth": "noauth",
-"udp": true
-},
-"sniffing": {
-"enabled": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-],
-"routeOnly": true
-}
-},
-{
-"tag": "tun-in",
-"protocol": "tun",
-"settings": {
-"name": "wwan99",
-"mtu": 8500,
-"gateway": [
-"198.18.0.1/16"
-],
-"dns": [
-"1.1.1.1",
-"8.8.8.8"
-]
-},
-"sniffing": {
-"enabled": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-],
-"routeOnly": true
-}
-}
-],
-"outbounds": [
-{
-"tag": "proxy",
-"protocol": "vless",
-"settings": {
-"vnext": [
-{
-"address": "185.86.147.77",
-"port": 10091,
-"users": [
-{
-"id": "46887939-0fc7-4353-b9b9-f1f97ab0630f",
-"encryption": "none",
-"level": 8,
-"flow": "xtls-rprx-vision"
-}
-]
-}
-]
-},
-"streamSettings": {
-"network": "tcp",
 "security": "reality",
 "realitySettings": {
-"show": false,
-"fingerprint": "firefox",
-"serverName": "185.86.147.77",
-"shortId": "abcd",
-"spiderX": "/",
-"password": "fpAoJ_4IHyRsIOo7KDxBNA6of11EJlOQ-pmjIWRTJBg",
-"publicKey": "fpAoJ_4IHyRsIOo7KDxBNA6of11EJlOQ-pmjIWRTJBg"
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
 }
 }
 },
 {
-"tag": "direct",
-"protocol": "freedom",
-"settings": {
-"ipsBlocked": []
-},
-"streamSettings": {
-"sockopt": {
-"domainStrategy": "ForceIP"
-}
-}
-},
-{
-"tag": "block",
-"protocol": "blackhole",
-"settings": {}
-},
-{
-"tag": "dns-out",
-"protocol": "dns"
-},
-{
-"tag": "incy-private-dns-block",
-"protocol": "blackhole"
-}
-],
-"routing": {
-"domainStrategy": "AsIs",
-"rules": [
-{
-"type": "field",
-"inboundTag": [
-"in-c8d9cw",
-"tun-in"
-],
-"network": "tcp,udp",
-"port": "853",
-"outboundTag": "incy-private-dns-block"
-},
-{
-"inboundTag": [
-"domestic_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"wg_bootstrap_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"dns"
-],
-"outboundTag": "proxy",
-"type": "field"
-},
-{
-"port": "53",
-"outboundTag": "dns-out",
-"type": "field"
-}
-]
-},
-"dns": {
-"queryStrategy": "UseIP",
-"tag": "dns",
-"servers": [
-"1.1.1.1",
-"8.8.8.8"
-]
-},
-"policy": {
-"levels": {
-"8": {
-"connIdle": 300,
-"downlinkOnly": 4,
-"handshake": 3,
-"uplinkOnly": 2,
-"bufferSize": 3,
-"statsUserDownlink": false,
-"statsUserUplink": false,
-"statsUserOnline": false
-}
-},
-"system": {
-"statsInboundDownlink": true,
-"statsInboundUplink": true,
-"statsOutboundDownlink": true,
-"statsOutboundUplink": true
-}
-},
-"stats": {}
-},
-{
-"remarks": "🇳🇴 Норвегия #6",
-"log": {
-"loglevel": "error"
-},
-"inbounds": [
-{
-"tag": "in-2slvra",
-"port": 10808,
-"listen": "127.0.0.1",
-"protocol": "mixed",
-"settings": {
-"auth": "noauth",
-"udp": true
-},
-"sniffing": {
-"enabled": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-],
-"routeOnly": true
-}
-},
-{
-"tag": "tun-in",
-"protocol": "tun",
-"settings": {
-"name": "wwan99",
-"mtu": 8500,
-"gateway": [
-"198.18.0.1/16"
-],
-"dns": [
-"1.1.1.1",
-"8.8.8.8"
-]
-},
-"sniffing": {
-"enabled": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-],
-"routeOnly": true
-}
-}
-],
-"outbounds": [
-{
-"tag": "proxy",
+"tag": "proxy-3",
 "protocol": "vless",
 "settings": {
 "vnext": [
 {
-"address": "185.86.147.77",
-"port": 10091,
-"users": [
-{
-"id": "46887939-0fc7-4353-b9b9-f1f97ab0630f",
-"encryption": "none",
-"level": 8,
-"flow": "xtls-rprx-vision"
-}
-]
-}
-]
-},
-"streamSettings": {
-"network": "tcp",
-"security": "reality",
-"realitySettings": {
-"show": false,
-"fingerprint": "firefox",
-"serverName": "185.86.147.77",
-"shortId": "abcd",
-"spiderX": "/",
-"password": "fpAoJ_4IHyRsIOo7KDxBNA6of11EJlOQ-pmjIWRTJBg",
-"publicKey": "fpAoJ_4IHyRsIOo7KDxBNA6of11EJlOQ-pmjIWRTJBg"
-}
-}
-},
-{
-"tag": "direct",
-"protocol": "freedom",
-"settings": {
-"ipsBlocked": []
-},
-"streamSettings": {
-"sockopt": {
-"domainStrategy": "ForceIP"
-}
-}
-},
-{
-"tag": "block",
-"protocol": "blackhole",
-"settings": {}
-},
-{
-"tag": "dns-out",
-"protocol": "dns"
-},
-{
-"tag": "incy-private-dns-block",
-"protocol": "blackhole"
-}
-],
-"routing": {
-"domainStrategy": "AsIs",
-"rules": [
-{
-"type": "field",
-"inboundTag": [
-"in-2slvra",
-"tun-in"
-],
-"network": "tcp,udp",
-"port": "853",
-"outboundTag": "incy-private-dns-block"
-},
-{
-"inboundTag": [
-"domestic_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"wg_bootstrap_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"dns"
-],
-"outboundTag": "proxy",
-"type": "field"
-},
-{
-"port": "53",
-"outboundTag": "dns-out",
-"type": "field"
-}
-]
-},
-"dns": {
-"queryStrategy": "UseIP",
-"tag": "dns",
-"servers": [
-"1.1.1.1",
-"8.8.8.8"
-]
-},
-"policy": {
-"levels": {
-"8": {
-"connIdle": 300,
-"downlinkOnly": 4,
-"handshake": 3,
-"uplinkOnly": 2,
-"bufferSize": 3,
-"statsUserDownlink": false,
-"statsUserUplink": false,
-"statsUserOnline": false
-}
-},
-"system": {
-"statsInboundDownlink": true,
-"statsInboundUplink": true,
-"statsOutboundDownlink": true,
-"statsOutboundUplink": true
-}
-},
-"stats": {}
-},
-{
-"remarks": "🇦🇹 Австрия #7",
-"log": {
-"loglevel": "error"
-},
-"inbounds": [
-{
-"tag": "in-dn5x3y",
-"port": 10808,
-"listen": "127.0.0.1",
-"protocol": "mixed",
-"settings": {
-"auth": "noauth",
-"udp": true
-},
-"sniffing": {
-"enabled": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-],
-"routeOnly": true
-}
-},
-{
-"tag": "tun-in",
-"protocol": "tun",
-"settings": {
-"name": "wwan99",
-"mtu": 8500,
-"gateway": [
-"198.18.0.1/16"
-],
-"dns": [
-"1.1.1.1",
-"8.8.8.8"
-]
-},
-"sniffing": {
-"enabled": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-],
-"routeOnly": true
-}
-}
-],
-"outbounds": [
-{
-"tag": "proxy",
-"protocol": "vless",
-"settings": {
-"vnext": [
-{
-"address": "185.86.147.204",
-"port": 14443,
-"users": [
-{
-"id": "066a520a-461e-4d5e-a1e9-d6cc43f36370",
-"encryption": "none",
-"level": 8
-}
-]
-}
-]
-},
-"streamSettings": {
-"network": "ws",
-"security": "tls",
-"tlsSettings": {
-"serverName": "ras.rtkdvbr.cc"
-},
-"wsSettings": {
-"path": "/euapws"
-}
-}
-},
-{
-"tag": "direct",
-"protocol": "freedom",
-"settings": {
-"ipsBlocked": []
-},
-"streamSettings": {
-"sockopt": {
-"domainStrategy": "ForceIP"
-}
-}
-},
-{
-"tag": "block",
-"protocol": "blackhole",
-"settings": {}
-},
-{
-"tag": "dns-out",
-"protocol": "dns"
-},
-{
-"tag": "incy-private-dns-block",
-"protocol": "blackhole"
-}
-],
-"routing": {
-"domainStrategy": "AsIs",
-"rules": [
-{
-"type": "field",
-"inboundTag": [
-"in-dn5x3y",
-"tun-in"
-],
-"network": "tcp,udp",
-"port": "853",
-"outboundTag": "incy-private-dns-block"
-},
-{
-"inboundTag": [
-"domestic_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"wg_bootstrap_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"dns"
-],
-"outboundTag": "proxy",
-"type": "field"
-},
-{
-"port": "53",
-"outboundTag": "dns-out",
-"type": "field"
-}
-]
-},
-"dns": {
-"queryStrategy": "UseIP",
-"tag": "dns",
-"servers": [
-"1.1.1.1",
-"8.8.8.8"
-]
-},
-"policy": {
-"levels": {
-"8": {
-"connIdle": 300,
-"downlinkOnly": 4,
-"handshake": 3,
-"uplinkOnly": 2,
-"bufferSize": 3,
-"statsUserDownlink": false,
-"statsUserUplink": false,
-"statsUserOnline": false
-}
-},
-"system": {
-"statsInboundDownlink": true,
-"statsInboundUplink": true,
-"statsOutboundDownlink": true,
-"statsOutboundUplink": true
-}
-},
-"stats": {}
-},
-{
-"remarks": "🇮🇹 Италия #8",
-"log": {
-"loglevel": "error"
-},
-"inbounds": [
-{
-"tag": "in-p9cb1g",
-"port": 10808,
-"listen": "127.0.0.1",
-"protocol": "mixed",
-"settings": {
-"auth": "noauth",
-"udp": true
-},
-"sniffing": {
-"enabled": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-],
-"routeOnly": true
-}
-},
-{
-"tag": "tun-in",
-"protocol": "tun",
-"settings": {
-"name": "wwan99",
-"mtu": 8500,
-"gateway": [
-"198.18.0.1/16"
-],
-"dns": [
-"1.1.1.1",
-"8.8.8.8"
-]
-},
-"sniffing": {
-"enabled": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-],
-"routeOnly": true
-}
-}
-],
-"outbounds": [
-{
-"tag": "proxy",
-"protocol": "vless",
-"settings": {
-"vnext": [
-{
-"address": "185.86.147.77",
-"port": 10091,
-"users": [
-{
-"id": "46887939-0fc7-4353-b9b9-f1f97ab0630f",
-"encryption": "none",
-"level": 8,
-"flow": "xtls-rprx-vision"
-}
-]
-}
-]
-},
-"streamSettings": {
-"network": "tcp",
-"security": "reality",
-"realitySettings": {
-"show": false,
-"fingerprint": "firefox",
-"serverName": "185.86.147.77",
-"shortId": "abcd",
-"spiderX": "/",
-"password": "fpAoJ_4IHyRsIOo7KDxBNA6of11EJlOQ-pmjIWRTJBg",
-"publicKey": "fpAoJ_4IHyRsIOo7KDxBNA6of11EJlOQ-pmjIWRTJBg"
-}
-}
-},
-{
-"tag": "direct",
-"protocol": "freedom",
-"settings": {
-"ipsBlocked": []
-},
-"streamSettings": {
-"sockopt": {
-"domainStrategy": "ForceIP"
-}
-}
-},
-{
-"tag": "block",
-"protocol": "blackhole",
-"settings": {}
-},
-{
-"tag": "dns-out",
-"protocol": "dns"
-},
-{
-"tag": "incy-private-dns-block",
-"protocol": "blackhole"
-}
-],
-"routing": {
-"domainStrategy": "AsIs",
-"rules": [
-{
-"type": "field",
-"inboundTag": [
-"in-p9cb1g",
-"tun-in"
-],
-"network": "tcp,udp",
-"port": "853",
-"outboundTag": "incy-private-dns-block"
-},
-{
-"inboundTag": [
-"domestic_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"wg_bootstrap_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"dns"
-],
-"outboundTag": "proxy",
-"type": "field"
-},
-{
-"port": "53",
-"outboundTag": "dns-out",
-"type": "field"
-}
-]
-},
-"dns": {
-"queryStrategy": "UseIP",
-"tag": "dns",
-"servers": [
-"1.1.1.1",
-"8.8.8.8"
-]
-},
-"policy": {
-"levels": {
-"8": {
-"connIdle": 300,
-"downlinkOnly": 4,
-"handshake": 3,
-"uplinkOnly": 2,
-"bufferSize": 3,
-"statsUserDownlink": false,
-"statsUserUplink": false,
-"statsUserOnline": false
-}
-},
-"system": {
-"statsInboundDownlink": true,
-"statsInboundUplink": true,
-"statsOutboundDownlink": true,
-"statsOutboundUplink": true
-}
-},
-"stats": {}
-},
-{
-"remarks": "🇨🇿 Чехия #9",
-"log": {
-"loglevel": "error"
-},
-"inbounds": [
-{
-"tag": "in-vo8m2s",
-"port": 10808,
-"listen": "127.0.0.1",
-"protocol": "mixed",
-"settings": {
-"auth": "noauth",
-"udp": true
-},
-"sniffing": {
-"enabled": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-],
-"routeOnly": true
-}
-},
-{
-"tag": "tun-in",
-"protocol": "tun",
-"settings": {
-"name": "wwan99",
-"mtu": 8500,
-"gateway": [
-"198.18.0.1/16"
-],
-"dns": [
-"1.1.1.1",
-"8.8.8.8"
-]
-},
-"sniffing": {
-"enabled": true,
-"destOverride": [
-"http",
-"tls",
-"quic"
-],
-"routeOnly": true
-}
-}
-],
-"outbounds": [
-{
-"tag": "proxy",
-"protocol": "vless",
-"settings": {
-"vnext": [
-{
-"address": "api.14887277.xyz",
+"address": "e1efc1x.de21.nodegate.club",
 "port": 443,
 "users": [
 {
-"id": "00000000-0000-0001-0000-000000000000",
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
 "encryption": "none",
-"level": 8
+"flow": ""
 }
 ]
 }
 ]
 },
 "streamSettings": {
-"network": "ws",
-"security": "tls",
-"tlsSettings": {
-"serverName": "trx.tools"
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
 },
-"wsSettings": {
-"path": "/session",
-"headers": {
-"Host": "api.14887277.xyz"
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
 }
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
 }
 }
 },
@@ -3533,97 +4162,2517 @@
 "tag": "direct",
 "protocol": "freedom",
 "settings": {
-"ipsBlocked": []
-},
-"streamSettings": {
-"sockopt": {
-"domainStrategy": "ForceIP"
-}
+"domainStrategy": "UseIPv4"
 }
 },
 {
 "tag": "block",
-"protocol": "blackhole",
-"settings": {}
+"protocol": "blackhole"
 },
 {
 "tag": "dns-out",
 "protocol": "dns"
-},
-{
-"tag": "incy-private-dns-block",
-"protocol": "blackhole"
 }
 ],
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🔁 Авто - самый быстрый",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
+},
+{
+"dns": {
+"tag": "dns-internal",
+"servers": [
+{
+"address": "77.88.8.8",
+"domains": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"skipFallback": true
+},
+"https://1.1.1.1/dns-query"
+],
+"queryStrategy": "UseIPv4"
+},
 "routing": {
-"domainStrategy": "AsIs",
 "rules": [
 {
+"ip": [
+"77.88.8.8"
+],
 "type": "field",
 "inboundTag": [
-"in-vo8m2s",
-"tun-in"
+"dns-internal"
 ],
-"network": "tcp,udp",
-"port": "853",
-"outboundTag": "incy-private-dns-block"
+"outboundTag": "direct"
 },
 {
-"inboundTag": [
-"domestic_dns"
+"ip": [
+"geoip:private",
+"100.64.0.0/10"
 ],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"wg_bootstrap_dns"
-],
-"outboundTag": "direct",
-"type": "field"
-},
-{
-"inboundTag": [
-"dns"
-],
-"outboundTag": "proxy",
-"type": "field"
+"type": "field",
+"outboundTag": "direct"
 },
 {
 "port": "53",
-"outboundTag": "dns-out",
-"type": "field"
+"type": "field",
+"network": "tcp,udp",
+"outboundTag": "dns-out"
+},
+{
+"type": "field",
+"domain": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:ru"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "443",
+"type": "field",
+"network": "udp",
+"outboundTag": "block"
+},
+{
+"type": "field",
+"network": "tcp,udp",
+"balancerTag": "Super_Balancer"
+}
+],
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
+"domainStrategy": "IPIfNonMatch"
+},
+"inbounds": [
+{
+"tag": "socks",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "socks",
+"settings": {
+"udp": true,
+"auth": "noauth"
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+},
+{
+"tag": "http",
+"port": 10809,
+"listen": "127.0.0.1",
+"protocol": "http",
+"settings": {
+"allowTransparent": false
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "5249cex.fi22.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
 }
 ]
 },
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/073926038ab7"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-2",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "e1efc1x.de21.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"domainStrategy": "UseIPv4"
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole"
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+}
+],
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇫🇷 Франция",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
+},
+{
 "dns": {
-"queryStrategy": "UseIP",
-"tag": "dns",
+"tag": "dns-internal",
 "servers": [
-"1.1.1.1",
-"8.8.8.8"
+{
+"address": "77.88.8.8",
+"domains": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"skipFallback": true
+},
+"https://1.1.1.1/dns-query"
+],
+"queryStrategy": "UseIPv4"
+},
+"routing": {
+"rules": [
+{
+"ip": [
+"77.88.8.8"
+],
+"type": "field",
+"inboundTag": [
+"dns-internal"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:private",
+"100.64.0.0/10"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "53",
+"type": "field",
+"network": "tcp,udp",
+"outboundTag": "dns-out"
+},
+{
+"type": "field",
+"domain": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:ru"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "443",
+"type": "field",
+"network": "udp",
+"outboundTag": "block"
+},
+{
+"type": "field",
+"network": "tcp,udp",
+"balancerTag": "Super_Balancer"
+}
+],
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
+"domainStrategy": "IPIfNonMatch"
+},
+"inbounds": [
+{
+"tag": "socks",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "socks",
+"settings": {
+"udp": true,
+"auth": "noauth"
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+},
+{
+"tag": "http",
+"port": 10809,
+"listen": "127.0.0.1",
+"protocol": "http",
+"settings": {
+"allowTransparent": false
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "5249cex.fi22.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
 ]
 },
-"policy": {
-"levels": {
-"8": {
-"connIdle": 300,
-"downlinkOnly": 4,
-"handshake": 3,
-"uplinkOnly": 2,
-"bufferSize": 3,
-"statsUserDownlink": false,
-"statsUserUplink": false,
-"statsUserOnline": false
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/073926038ab7"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
+}
 }
 },
-"system": {
-"statsInboundDownlink": true,
-"statsInboundUplink": true,
-"statsOutboundDownlink": true,
-"statsOutboundUplink": true
+{
+"tag": "proxy-2",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
 }
 },
-"stats": {}
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "e1efc1x.de21.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"domainStrategy": "UseIPv4"
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole"
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+}
+],
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇨🇦 Канада",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
+},
+{
+"dns": {
+"tag": "dns-internal",
+"servers": [
+{
+"address": "77.88.8.8",
+"domains": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"skipFallback": true
+},
+"https://1.1.1.1/dns-query"
+],
+"queryStrategy": "UseIPv4"
+},
+"routing": {
+"rules": [
+{
+"ip": [
+"77.88.8.8"
+],
+"type": "field",
+"inboundTag": [
+"dns-internal"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:private",
+"100.64.0.0/10"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "53",
+"type": "field",
+"network": "tcp,udp",
+"outboundTag": "dns-out"
+},
+{
+"type": "field",
+"domain": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:ru"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "443",
+"type": "field",
+"network": "udp",
+"outboundTag": "block"
+},
+{
+"type": "field",
+"network": "tcp,udp",
+"balancerTag": "Super_Balancer"
+}
+],
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
+"domainStrategy": "IPIfNonMatch"
+},
+"inbounds": [
+{
+"tag": "socks",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "socks",
+"settings": {
+"udp": true,
+"auth": "noauth"
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+},
+{
+"tag": "http",
+"port": 10809,
+"listen": "127.0.0.1",
+"protocol": "http",
+"settings": {
+"allowTransparent": false
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "5249cex.fi22.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/073926038ab7"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-2",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "e1efc1x.de21.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"domainStrategy": "UseIPv4"
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole"
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+}
+],
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇦🇹 Австрия",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
+},
+{
+"dns": {
+"tag": "dns-internal",
+"servers": [
+{
+"address": "77.88.8.8",
+"domains": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"skipFallback": true
+},
+"https://1.1.1.1/dns-query"
+],
+"queryStrategy": "UseIPv4"
+},
+"routing": {
+"rules": [
+{
+"ip": [
+"77.88.8.8"
+],
+"type": "field",
+"inboundTag": [
+"dns-internal"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:private",
+"100.64.0.0/10"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "53",
+"type": "field",
+"network": "tcp,udp",
+"outboundTag": "dns-out"
+},
+{
+"type": "field",
+"domain": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:ru"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "443",
+"type": "field",
+"network": "udp",
+"outboundTag": "block"
+},
+{
+"type": "field",
+"network": "tcp,udp",
+"balancerTag": "Super_Balancer"
+}
+],
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
+"domainStrategy": "IPIfNonMatch"
+},
+"inbounds": [
+{
+"tag": "socks",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "socks",
+"settings": {
+"udp": true,
+"auth": "noauth"
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+},
+{
+"tag": "http",
+"port": 10809,
+"listen": "127.0.0.1",
+"protocol": "http",
+"settings": {
+"allowTransparent": false
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "5249cex.fi22.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/073926038ab7"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-2",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "e1efc1x.de21.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"domainStrategy": "UseIPv4"
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole"
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+}
+],
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇮🇹 Италия",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
+},
+{
+"dns": {
+"tag": "dns-internal",
+"servers": [
+{
+"address": "77.88.8.8",
+"domains": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"skipFallback": true
+},
+"https://1.1.1.1/dns-query"
+],
+"queryStrategy": "UseIPv4"
+},
+"routing": {
+"rules": [
+{
+"ip": [
+"77.88.8.8"
+],
+"type": "field",
+"inboundTag": [
+"dns-internal"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:private",
+"100.64.0.0/10"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "53",
+"type": "field",
+"network": "tcp,udp",
+"outboundTag": "dns-out"
+},
+{
+"type": "field",
+"domain": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:ru"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "443",
+"type": "field",
+"network": "udp",
+"outboundTag": "block"
+},
+{
+"type": "field",
+"network": "tcp,udp",
+"balancerTag": "Super_Balancer"
+}
+],
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
+"domainStrategy": "IPIfNonMatch"
+},
+"inbounds": [
+{
+"tag": "socks",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "socks",
+"settings": {
+"udp": true,
+"auth": "noauth"
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+},
+{
+"tag": "http",
+"port": 10809,
+"listen": "127.0.0.1",
+"protocol": "http",
+"settings": {
+"allowTransparent": false
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "5249cex.fi22.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/073926038ab7"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-2",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "e1efc1x.de21.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"domainStrategy": "UseIPv4"
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole"
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+}
+],
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇳🇴 Норвегия",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
+},
+{
+"dns": {
+"tag": "dns-internal",
+"servers": [
+{
+"address": "77.88.8.8",
+"domains": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"skipFallback": true
+},
+"https://1.1.1.1/dns-query"
+],
+"queryStrategy": "UseIPv4"
+},
+"routing": {
+"rules": [
+{
+"ip": [
+"77.88.8.8"
+],
+"type": "field",
+"inboundTag": [
+"dns-internal"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:private",
+"100.64.0.0/10"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "53",
+"type": "field",
+"network": "tcp,udp",
+"outboundTag": "dns-out"
+},
+{
+"type": "field",
+"domain": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:ru"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "443",
+"type": "field",
+"network": "udp",
+"outboundTag": "block"
+},
+{
+"type": "field",
+"network": "tcp,udp",
+"balancerTag": "Super_Balancer"
+}
+],
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
+"domainStrategy": "IPIfNonMatch"
+},
+"inbounds": [
+{
+"tag": "socks",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "socks",
+"settings": {
+"udp": true,
+"auth": "noauth"
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+},
+{
+"tag": "http",
+"port": 10809,
+"listen": "127.0.0.1",
+"protocol": "http",
+"settings": {
+"allowTransparent": false
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "5249cex.fi22.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/073926038ab7"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-2",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "e1efc1x.de21.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"domainStrategy": "UseIPv4"
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole"
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+}
+],
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇯🇵 Япония",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
+},
+{
+"dns": {
+"tag": "dns-internal",
+"servers": [
+{
+"address": "77.88.8.8",
+"domains": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"skipFallback": true
+},
+"https://1.1.1.1/dns-query"
+],
+"queryStrategy": "UseIPv4"
+},
+"routing": {
+"rules": [
+{
+"ip": [
+"77.88.8.8"
+],
+"type": "field",
+"inboundTag": [
+"dns-internal"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:private",
+"100.64.0.0/10"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "53",
+"type": "field",
+"network": "tcp,udp",
+"outboundTag": "dns-out"
+},
+{
+"type": "field",
+"domain": [
+"geosite:category-ru",
+"domain:ru",
+"domain:su",
+"domain:xn--p1ai",
+"domain:yandex.net",
+"domain:yandex.com",
+"domain:yastatic.net",
+"domain:vk.com",
+"domain:vk.me",
+"domain:userapi.com",
+"domain:vkuser.net",
+"domain:vkuseraudio.net",
+"domain:vkuservideo.net",
+"domain:mycdn.me",
+"domain:avito.st",
+"domain:ozonusercontent.com",
+"domain:ozonru.me",
+"domain:wbstatic.net"
+],
+"outboundTag": "direct"
+},
+{
+"ip": [
+"geoip:ru"
+],
+"type": "field",
+"outboundTag": "direct"
+},
+{
+"port": "443",
+"type": "field",
+"network": "udp",
+"outboundTag": "block"
+},
+{
+"type": "field",
+"network": "tcp,udp",
+"balancerTag": "Super_Balancer"
+}
+],
+"balancers": [
+{
+"tag": "Super_Balancer",
+"selector": [
+"proxy"
+],
+"strategy": {
+"type": "leastPing"
+},
+"fallbackTag": "proxy"
+}
+],
+"domainStrategy": "IPIfNonMatch"
+},
+"inbounds": [
+{
+"tag": "socks",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "socks",
+"settings": {
+"udp": true,
+"auth": "noauth"
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+},
+{
+"tag": "http",
+"port": 10809,
+"listen": "127.0.0.1",
+"protocol": "http",
+"settings": {
+"allowTransparent": false
+},
+"sniffing": {
+"enabled": true,
+"routeOnly": false,
+"destOverride": [
+"http",
+"tls"
+]
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "5249cex.fi22.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/073926038ab7"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "5249cex.fi22.nodegate.club",
+"publicKey": "bG83tVLSMisyAxJL48yVgWllvXepc66ctV7LaGsYMXY",
+"shortId": "53823a7a07f20c4d",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-2",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "b3a336x.nl4.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/46a609b32f8e"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "b3a336x.nl4.hopnode.icu",
+"publicKey": "MIdc3pwRoCIge5BMZdukjyfGHPtUNV0LufWYyD12ZDI",
+"shortId": "08789846e3b3ce53",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-3",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "e1efc1x.de21.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/57a72367c7ef"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "e1efc1x.de21.nodegate.club",
+"publicKey": "7AXVB8IKiy258VkFOAGmFzN0cUQ69ndM4MRATrNcDSc",
+"shortId": "8335dd4034be5e1b",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-4",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7cda73x.pl14.hopnode.icu",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/a56a303affaf"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7cda73x.pl14.hopnode.icu",
+"publicKey": "eh9acFkkfYy01WbQ9MS2ngudKJBFLUADJ9ROz8kqjTA",
+"shortId": "f5be5d6f5080b2ac",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "proxy-5",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "7c5fbcx.es4.nodegate.club",
+"port": 443,
+"users": [
+{
+"id": "6d821e69-6928-49e1-98d6-f6206cdab3d0",
+"encryption": "none",
+"flow": ""
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "xhttp",
+"xhttpSettings": {
+"mode": "auto",
+"host": "",
+"path": "/3fb3ab236a99"
+},
+"security": "reality",
+"realitySettings": {
+"serverName": "7c5fbcx.es4.nodegate.club",
+"publicKey": "GgWIw40f09X6sufCjZ79WDuRfY4UVR-eLCnM8uHu5Rg",
+"shortId": "b6b1eb2ef4d4d067",
+"fingerprint": "firefox"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"domainStrategy": "UseIPv4"
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole"
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+}
+],
+"burstObservatory": {
+"pingConfig": {
+"timeout": "3s",
+"interval": "15s",
+"sampling": 4,
+"destination": "https://connectivitycheck.gstatic.com/generate_204"
+},
+"subjectSelector": [
+"proxy"
+]
+},
+"remarks": "🇨🇿 Чехия",
+"meta": {
+"serverDescription": "Рекомендуем выбрать именно его"
+}
 }
 ]
