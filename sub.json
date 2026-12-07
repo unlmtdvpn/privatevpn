@@ -2191,5 +2191,1439 @@
 "settings": {}
 }
 ]
+},
+{
+"remarks": "🇸🇪 Швеция #2",
+"log": {
+"loglevel": "error"
+},
+"inbounds": [
+{
+"tag": "in-vo8m2s",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "mixed",
+"settings": {
+"auth": "noauth",
+"udp": true
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+},
+{
+"tag": "tun-in",
+"protocol": "tun",
+"settings": {
+"name": "wwan99",
+"mtu": 8500,
+"gateway": [
+"198.18.0.1/16"
+],
+"dns": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "api.14887277.xyz",
+"port": 443,
+"users": [
+{
+"id": "00000000-0000-0001-0000-000000000000",
+"encryption": "none",
+"level": 8
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "ws",
+"security": "tls",
+"tlsSettings": {
+"serverName": "trx.tools"
+},
+"wsSettings": {
+"path": "/session",
+"headers": {
+"Host": "api.14887277.xyz"
+}
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"ipsBlocked": []
+},
+"streamSettings": {
+"sockopt": {
+"domainStrategy": "ForceIP"
+}
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole",
+"settings": {}
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+},
+{
+"tag": "incy-private-dns-block",
+"protocol": "blackhole"
+}
+],
+"routing": {
+"domainStrategy": "AsIs",
+"rules": [
+{
+"type": "field",
+"inboundTag": [
+"in-vo8m2s",
+"tun-in"
+],
+"network": "tcp,udp",
+"port": "853",
+"outboundTag": "incy-private-dns-block"
+},
+{
+"inboundTag": [
+"domestic_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"wg_bootstrap_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"dns"
+],
+"outboundTag": "proxy",
+"type": "field"
+},
+{
+"port": "53",
+"outboundTag": "dns-out",
+"type": "field"
+}
+]
+},
+"dns": {
+"queryStrategy": "UseIP",
+"tag": "dns",
+"servers": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"policy": {
+"levels": {
+"8": {
+"connIdle": 300,
+"downlinkOnly": 4,
+"handshake": 3,
+"uplinkOnly": 2,
+"bufferSize": 3,
+"statsUserDownlink": false,
+"statsUserUplink": false,
+"statsUserOnline": false
+}
+},
+"system": {
+"statsInboundDownlink": true,
+"statsInboundUplink": true,
+"statsOutboundDownlink": true,
+"statsOutboundUplink": true
+}
+},
+"stats": {}
+},
+{
+"remarks": "🇫🇷 Франция #3",
+"log": {
+"loglevel": "error"
+},
+"inbounds": [
+{
+"tag": "in-7is2tx",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "mixed",
+"settings": {
+"auth": "noauth",
+"udp": true
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+},
+{
+"tag": "tun-in",
+"protocol": "tun",
+"settings": {
+"name": "wwan99",
+"mtu": 8500,
+"gateway": [
+"198.18.0.1/16"
+],
+"dns": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "95.129.236.149",
+"port": 443,
+"users": [
+{
+"id": "6bdb99f8-ff57-48de-bc83-f81339e95337",
+"encryption": "none",
+"level": 8
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "ws",
+"security": "tls",
+"tlsSettings": {
+"serverName": "d.nehtar.ru"
+},
+"wsSettings": {
+"path": "/gateway/v1/ws/ed538a1fa54bd54fb14352a847675357"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"ipsBlocked": []
+},
+"streamSettings": {
+"sockopt": {
+"domainStrategy": "ForceIP"
+}
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole",
+"settings": {}
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+},
+{
+"tag": "incy-private-dns-block",
+"protocol": "blackhole"
+}
+],
+"routing": {
+"domainStrategy": "AsIs",
+"rules": [
+{
+"type": "field",
+"inboundTag": [
+"in-7is2tx",
+"tun-in"
+],
+"network": "tcp,udp",
+"port": "853",
+"outboundTag": "incy-private-dns-block"
+},
+{
+"inboundTag": [
+"domestic_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"wg_bootstrap_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"dns"
+],
+"outboundTag": "proxy",
+"type": "field"
+},
+{
+"port": "53",
+"outboundTag": "dns-out",
+"type": "field"
+}
+]
+},
+"dns": {
+"queryStrategy": "UseIP",
+"tag": "dns",
+"servers": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"policy": {
+"levels": {
+"8": {
+"connIdle": 300,
+"downlinkOnly": 4,
+"handshake": 3,
+"uplinkOnly": 2,
+"bufferSize": 3,
+"statsUserDownlink": false,
+"statsUserUplink": false,
+"statsUserOnline": false
+}
+},
+"system": {
+"statsInboundDownlink": true,
+"statsInboundUplink": true,
+"statsOutboundDownlink": true,
+"statsOutboundUplink": true
+}
+},
+"stats": {}
+},
+{
+"remarks": "🇨🇭 Швейцария #4",
+"log": {
+"loglevel": "error"
+},
+"inbounds": [
+{
+"tag": "in-ubwdy1",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "mixed",
+"settings": {
+"auth": "noauth",
+"udp": true
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+},
+{
+"tag": "tun-in",
+"protocol": "tun",
+"settings": {
+"name": "wwan99",
+"mtu": 8500,
+"gateway": [
+"198.18.0.1/16"
+],
+"dns": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "185.86.147.204",
+"port": 14443,
+"users": [
+{
+"id": "066a520a-461e-4d5e-a1e9-d6cc43f36370",
+"encryption": "none",
+"level": 8
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "ws",
+"security": "tls",
+"tlsSettings": {
+"serverName": "ras.rtkdvbr.cc"
+},
+"wsSettings": {
+"path": "/euapws"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"ipsBlocked": []
+},
+"streamSettings": {
+"sockopt": {
+"domainStrategy": "ForceIP"
+}
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole",
+"settings": {}
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+},
+{
+"tag": "incy-private-dns-block",
+"protocol": "blackhole"
+}
+],
+"routing": {
+"domainStrategy": "AsIs",
+"rules": [
+{
+"type": "field",
+"inboundTag": [
+"in-ubwdy1",
+"tun-in"
+],
+"network": "tcp,udp",
+"port": "853",
+"outboundTag": "incy-private-dns-block"
+},
+{
+"inboundTag": [
+"domestic_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"wg_bootstrap_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"dns"
+],
+"outboundTag": "proxy",
+"type": "field"
+},
+{
+"port": "53",
+"outboundTag": "dns-out",
+"type": "field"
+}
+]
+},
+"dns": {
+"queryStrategy": "UseIP",
+"tag": "dns",
+"servers": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"policy": {
+"levels": {
+"8": {
+"connIdle": 300,
+"downlinkOnly": 4,
+"handshake": 3,
+"uplinkOnly": 2,
+"bufferSize": 3,
+"statsUserDownlink": false,
+"statsUserUplink": false,
+"statsUserOnline": false
+}
+},
+"system": {
+"statsInboundDownlink": true,
+"statsInboundUplink": true,
+"statsOutboundDownlink": true,
+"statsOutboundUplink": true
+}
+},
+"stats": {}
+},
+{
+"remarks": "🇬🇧 Великобритания #5",
+"log": {
+"loglevel": "error"
+},
+"inbounds": [
+{
+"tag": "in-c8d9cw",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "mixed",
+"settings": {
+"auth": "noauth",
+"udp": true
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+},
+{
+"tag": "tun-in",
+"protocol": "tun",
+"settings": {
+"name": "wwan99",
+"mtu": 8500,
+"gateway": [
+"198.18.0.1/16"
+],
+"dns": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "185.86.147.77",
+"port": 10091,
+"users": [
+{
+"id": "46887939-0fc7-4353-b9b9-f1f97ab0630f",
+"encryption": "none",
+"level": 8,
+"flow": "xtls-rprx-vision"
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "tcp",
+"security": "reality",
+"realitySettings": {
+"show": false,
+"fingerprint": "firefox",
+"serverName": "185.86.147.77",
+"shortId": "abcd",
+"spiderX": "/",
+"password": "fpAoJ_4IHyRsIOo7KDxBNA6of11EJlOQ-pmjIWRTJBg",
+"publicKey": "fpAoJ_4IHyRsIOo7KDxBNA6of11EJlOQ-pmjIWRTJBg"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"ipsBlocked": []
+},
+"streamSettings": {
+"sockopt": {
+"domainStrategy": "ForceIP"
+}
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole",
+"settings": {}
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+},
+{
+"tag": "incy-private-dns-block",
+"protocol": "blackhole"
+}
+],
+"routing": {
+"domainStrategy": "AsIs",
+"rules": [
+{
+"type": "field",
+"inboundTag": [
+"in-c8d9cw",
+"tun-in"
+],
+"network": "tcp,udp",
+"port": "853",
+"outboundTag": "incy-private-dns-block"
+},
+{
+"inboundTag": [
+"domestic_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"wg_bootstrap_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"dns"
+],
+"outboundTag": "proxy",
+"type": "field"
+},
+{
+"port": "53",
+"outboundTag": "dns-out",
+"type": "field"
+}
+]
+},
+"dns": {
+"queryStrategy": "UseIP",
+"tag": "dns",
+"servers": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"policy": {
+"levels": {
+"8": {
+"connIdle": 300,
+"downlinkOnly": 4,
+"handshake": 3,
+"uplinkOnly": 2,
+"bufferSize": 3,
+"statsUserDownlink": false,
+"statsUserUplink": false,
+"statsUserOnline": false
+}
+},
+"system": {
+"statsInboundDownlink": true,
+"statsInboundUplink": true,
+"statsOutboundDownlink": true,
+"statsOutboundUplink": true
+}
+},
+"stats": {}
+},
+{
+"remarks": "🇳🇴 Норвегия #6",
+"log": {
+"loglevel": "error"
+},
+"inbounds": [
+{
+"tag": "in-2slvra",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "mixed",
+"settings": {
+"auth": "noauth",
+"udp": true
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+},
+{
+"tag": "tun-in",
+"protocol": "tun",
+"settings": {
+"name": "wwan99",
+"mtu": 8500,
+"gateway": [
+"198.18.0.1/16"
+],
+"dns": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "185.86.147.77",
+"port": 10091,
+"users": [
+{
+"id": "46887939-0fc7-4353-b9b9-f1f97ab0630f",
+"encryption": "none",
+"level": 8,
+"flow": "xtls-rprx-vision"
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "tcp",
+"security": "reality",
+"realitySettings": {
+"show": false,
+"fingerprint": "firefox",
+"serverName": "185.86.147.77",
+"shortId": "abcd",
+"spiderX": "/",
+"password": "fpAoJ_4IHyRsIOo7KDxBNA6of11EJlOQ-pmjIWRTJBg",
+"publicKey": "fpAoJ_4IHyRsIOo7KDxBNA6of11EJlOQ-pmjIWRTJBg"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"ipsBlocked": []
+},
+"streamSettings": {
+"sockopt": {
+"domainStrategy": "ForceIP"
+}
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole",
+"settings": {}
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+},
+{
+"tag": "incy-private-dns-block",
+"protocol": "blackhole"
+}
+],
+"routing": {
+"domainStrategy": "AsIs",
+"rules": [
+{
+"type": "field",
+"inboundTag": [
+"in-2slvra",
+"tun-in"
+],
+"network": "tcp,udp",
+"port": "853",
+"outboundTag": "incy-private-dns-block"
+},
+{
+"inboundTag": [
+"domestic_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"wg_bootstrap_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"dns"
+],
+"outboundTag": "proxy",
+"type": "field"
+},
+{
+"port": "53",
+"outboundTag": "dns-out",
+"type": "field"
+}
+]
+},
+"dns": {
+"queryStrategy": "UseIP",
+"tag": "dns",
+"servers": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"policy": {
+"levels": {
+"8": {
+"connIdle": 300,
+"downlinkOnly": 4,
+"handshake": 3,
+"uplinkOnly": 2,
+"bufferSize": 3,
+"statsUserDownlink": false,
+"statsUserUplink": false,
+"statsUserOnline": false
+}
+},
+"system": {
+"statsInboundDownlink": true,
+"statsInboundUplink": true,
+"statsOutboundDownlink": true,
+"statsOutboundUplink": true
+}
+},
+"stats": {}
+},
+{
+"remarks": "🇦🇹 Австрия #7",
+"log": {
+"loglevel": "error"
+},
+"inbounds": [
+{
+"tag": "in-dn5x3y",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "mixed",
+"settings": {
+"auth": "noauth",
+"udp": true
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+},
+{
+"tag": "tun-in",
+"protocol": "tun",
+"settings": {
+"name": "wwan99",
+"mtu": 8500,
+"gateway": [
+"198.18.0.1/16"
+],
+"dns": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "185.86.147.204",
+"port": 14443,
+"users": [
+{
+"id": "066a520a-461e-4d5e-a1e9-d6cc43f36370",
+"encryption": "none",
+"level": 8
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "ws",
+"security": "tls",
+"tlsSettings": {
+"serverName": "ras.rtkdvbr.cc"
+},
+"wsSettings": {
+"path": "/euapws"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"ipsBlocked": []
+},
+"streamSettings": {
+"sockopt": {
+"domainStrategy": "ForceIP"
+}
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole",
+"settings": {}
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+},
+{
+"tag": "incy-private-dns-block",
+"protocol": "blackhole"
+}
+],
+"routing": {
+"domainStrategy": "AsIs",
+"rules": [
+{
+"type": "field",
+"inboundTag": [
+"in-dn5x3y",
+"tun-in"
+],
+"network": "tcp,udp",
+"port": "853",
+"outboundTag": "incy-private-dns-block"
+},
+{
+"inboundTag": [
+"domestic_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"wg_bootstrap_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"dns"
+],
+"outboundTag": "proxy",
+"type": "field"
+},
+{
+"port": "53",
+"outboundTag": "dns-out",
+"type": "field"
+}
+]
+},
+"dns": {
+"queryStrategy": "UseIP",
+"tag": "dns",
+"servers": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"policy": {
+"levels": {
+"8": {
+"connIdle": 300,
+"downlinkOnly": 4,
+"handshake": 3,
+"uplinkOnly": 2,
+"bufferSize": 3,
+"statsUserDownlink": false,
+"statsUserUplink": false,
+"statsUserOnline": false
+}
+},
+"system": {
+"statsInboundDownlink": true,
+"statsInboundUplink": true,
+"statsOutboundDownlink": true,
+"statsOutboundUplink": true
+}
+},
+"stats": {}
+},
+{
+"remarks": "🇮🇹 Италия #8",
+"log": {
+"loglevel": "error"
+},
+"inbounds": [
+{
+"tag": "in-p9cb1g",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "mixed",
+"settings": {
+"auth": "noauth",
+"udp": true
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+},
+{
+"tag": "tun-in",
+"protocol": "tun",
+"settings": {
+"name": "wwan99",
+"mtu": 8500,
+"gateway": [
+"198.18.0.1/16"
+],
+"dns": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "185.86.147.77",
+"port": 10091,
+"users": [
+{
+"id": "46887939-0fc7-4353-b9b9-f1f97ab0630f",
+"encryption": "none",
+"level": 8,
+"flow": "xtls-rprx-vision"
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "tcp",
+"security": "reality",
+"realitySettings": {
+"show": false,
+"fingerprint": "firefox",
+"serverName": "185.86.147.77",
+"shortId": "abcd",
+"spiderX": "/",
+"password": "fpAoJ_4IHyRsIOo7KDxBNA6of11EJlOQ-pmjIWRTJBg",
+"publicKey": "fpAoJ_4IHyRsIOo7KDxBNA6of11EJlOQ-pmjIWRTJBg"
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"ipsBlocked": []
+},
+"streamSettings": {
+"sockopt": {
+"domainStrategy": "ForceIP"
+}
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole",
+"settings": {}
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+},
+{
+"tag": "incy-private-dns-block",
+"protocol": "blackhole"
+}
+],
+"routing": {
+"domainStrategy": "AsIs",
+"rules": [
+{
+"type": "field",
+"inboundTag": [
+"in-p9cb1g",
+"tun-in"
+],
+"network": "tcp,udp",
+"port": "853",
+"outboundTag": "incy-private-dns-block"
+},
+{
+"inboundTag": [
+"domestic_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"wg_bootstrap_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"dns"
+],
+"outboundTag": "proxy",
+"type": "field"
+},
+{
+"port": "53",
+"outboundTag": "dns-out",
+"type": "field"
+}
+]
+},
+"dns": {
+"queryStrategy": "UseIP",
+"tag": "dns",
+"servers": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"policy": {
+"levels": {
+"8": {
+"connIdle": 300,
+"downlinkOnly": 4,
+"handshake": 3,
+"uplinkOnly": 2,
+"bufferSize": 3,
+"statsUserDownlink": false,
+"statsUserUplink": false,
+"statsUserOnline": false
+}
+},
+"system": {
+"statsInboundDownlink": true,
+"statsInboundUplink": true,
+"statsOutboundDownlink": true,
+"statsOutboundUplink": true
+}
+},
+"stats": {}
+},
+{
+"remarks": "🇨🇿 Чехия #9",
+"log": {
+"loglevel": "error"
+},
+"inbounds": [
+{
+"tag": "in-vo8m2s",
+"port": 10808,
+"listen": "127.0.0.1",
+"protocol": "mixed",
+"settings": {
+"auth": "noauth",
+"udp": true
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+},
+{
+"tag": "tun-in",
+"protocol": "tun",
+"settings": {
+"name": "wwan99",
+"mtu": 8500,
+"gateway": [
+"198.18.0.1/16"
+],
+"dns": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"sniffing": {
+"enabled": true,
+"destOverride": [
+"http",
+"tls",
+"quic"
+],
+"routeOnly": true
+}
+}
+],
+"outbounds": [
+{
+"tag": "proxy",
+"protocol": "vless",
+"settings": {
+"vnext": [
+{
+"address": "api.14887277.xyz",
+"port": 443,
+"users": [
+{
+"id": "00000000-0000-0001-0000-000000000000",
+"encryption": "none",
+"level": 8
+}
+]
+}
+]
+},
+"streamSettings": {
+"network": "ws",
+"security": "tls",
+"tlsSettings": {
+"serverName": "trx.tools"
+},
+"wsSettings": {
+"path": "/session",
+"headers": {
+"Host": "api.14887277.xyz"
+}
+}
+}
+},
+{
+"tag": "direct",
+"protocol": "freedom",
+"settings": {
+"ipsBlocked": []
+},
+"streamSettings": {
+"sockopt": {
+"domainStrategy": "ForceIP"
+}
+}
+},
+{
+"tag": "block",
+"protocol": "blackhole",
+"settings": {}
+},
+{
+"tag": "dns-out",
+"protocol": "dns"
+},
+{
+"tag": "incy-private-dns-block",
+"protocol": "blackhole"
+}
+],
+"routing": {
+"domainStrategy": "AsIs",
+"rules": [
+{
+"type": "field",
+"inboundTag": [
+"in-vo8m2s",
+"tun-in"
+],
+"network": "tcp,udp",
+"port": "853",
+"outboundTag": "incy-private-dns-block"
+},
+{
+"inboundTag": [
+"domestic_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"wg_bootstrap_dns"
+],
+"outboundTag": "direct",
+"type": "field"
+},
+{
+"inboundTag": [
+"dns"
+],
+"outboundTag": "proxy",
+"type": "field"
+},
+{
+"port": "53",
+"outboundTag": "dns-out",
+"type": "field"
+}
+]
+},
+"dns": {
+"queryStrategy": "UseIP",
+"tag": "dns",
+"servers": [
+"1.1.1.1",
+"8.8.8.8"
+]
+},
+"policy": {
+"levels": {
+"8": {
+"connIdle": 300,
+"downlinkOnly": 4,
+"handshake": 3,
+"uplinkOnly": 2,
+"bufferSize": 3,
+"statsUserDownlink": false,
+"statsUserUplink": false,
+"statsUserOnline": false
+}
+},
+"system": {
+"statsInboundDownlink": true,
+"statsInboundUplink": true,
+"statsOutboundDownlink": true,
+"statsOutboundUplink": true
+}
+},
+"stats": {}
 }
 ]
