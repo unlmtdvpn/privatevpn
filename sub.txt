@@ -1,6 +1,6 @@
 # profile-title: wlvpn
 # announce: Быстрый и стабильный vpn поддержка: @snokyxyz
-vless://30f4ef2b-4316-4f36-a101-a9920b75ec7a@82.202.157.17:443?flow=xtls-rprx-vision&type=tcp&security=reality&fp=chrome&sni=profitscheck.com&pbk=vUqDEx0U33StHVKNQz11H_FsuwVmfqwUZlRNv0zmvzY&sid=a7f3c91e2b6d0485#🇪🇺 Авто | Самый быстрый
+vless://30f4ef2b-4316-4f36-a101-a9920b75ec7a@192.144.12.207:443?flow=xtls-rprx-vision&type=tcp&security=reality&fp=edge&sni=profitscheck.com&pbk=vUqDEx0U33StHVKNQz11H_FsuwVmfqwUZlRNv0zmvzY&sid=a7f3c91e2b6d0485#🇪🇺 Авто | Самый быстрый
 vless://30f4ef2b-4316-4f36-a101-a9920b75ec7a@82.202.157.17:443?flow=xtls-rprx-vision&type=tcp&security=reality&fp=chrome&sni=profitscheck.com&pbk=vUqDEx0U33StHVKNQz11H_FsuwVmfqwUZlRNv0zmvzY&sid=a7f3c91e2b6d0485#🇳🇱 Нидерланды
 hysteria2://30f4ef2b-4316-4f36-a101-a9920b75ec7a@217.60.23.201:30443?sni=profitscheck.com&alpn=h3#🇳🇱 Нидерланды 🎮
 vless://30f4ef2b-4316-4f36-a101-a9920b75ec7a@213.171.26.170:443?flow=xtls-rprx-vision&type=tcp&security=reality&fp=chrome&sni=profitscheck.com&pbk=vUqDEx0U33StHVKNQz11H_FsuwVmfqwUZlRNv0zmvzY&sid=a7f3c91e2b6d0485#🇩🇪 Германия
